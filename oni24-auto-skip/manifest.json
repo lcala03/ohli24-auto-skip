@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "OH니 24 오프닝/엔딩 자동 스킵 & 다음 화 자동 재생",
+  "version": "1.1.0",
+  "description": "OH니 24(ohli24.net)에서 애니 제목과 화수를 인식해 AniSkip DB로 정확한 오프닝/엔딩을 자동 스킵하고 다음 화로 자동 이동합니다.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api.aniskip.com/*",
+    "https://graphql.anilist.co/*",
+    "https://www.wikidata.org/*",
+    "https://ko.wikipedia.org/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "OH니 24 자동 스킵 설정",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.ohli24.net/*",
+        "*://ohli24.net/*",
+        "*://*.cdndania.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}
